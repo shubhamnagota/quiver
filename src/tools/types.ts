@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 export const CATEGORIES = {
   dev: { label: 'Dev', description: 'Formatters, decoders and generators' },
   payments: { label: 'Payments', description: 'Cards, IBANs, QR codes and currencies' },
+  testdata: { label: 'Test data', description: 'Fake but well-formed data for sandboxes and tests' },
   life: { label: 'Life', description: 'FX, time zones and calculators' },
   productivity: { label: 'Productivity', description: 'Notes, text and files' },
 } as const;

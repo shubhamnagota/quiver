@@ -4,6 +4,17 @@ Notable changes to Quiver, newest first. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+
+### Added
+
+- **Test data** section: fake but well-formed data for sandboxes and tests, generated on your device.
+- **Crypto address generator**: checksummed test addresses for EVM chains, TRON, Bitcoin, Solana, XRP Ledger, Stellar, Litecoin and Dogecoin.
+- **IBAN generator**: test IBANs for 60+ countries with the right structure and check digits.
+- **Test cards**: Stripe's published test cards, searchable by outcome, brand and country.
+- **Test people**: names, emails, phones and birthdays, using addresses and number ranges that reach nobody.
+- Generators export lines, JSON or CSV up to 500 at a time, take a seed so a shared link gives the same data, and can break the checksum on purpose for negative tests.
+
 ## [0.2.0] - 2026-10-20
 
 ### Added

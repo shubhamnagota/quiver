@@ -55,6 +55,10 @@ Quiver puts JSON, JWTs, epochs, hashes, IBANs, EMV QR codes, FX and more behind 
 | UUID generator | Bulk v4 UUIDs |
 | EMV QR parser | Parse merchant-presented EMV QR payloads into a field tree, verify CRC16, generate valid codes as SVG. Upload, drop or paste a QR image (⌘V or the Paste button): it's decoded on the device (native `BarcodeDetector`, else [jsQR](https://github.com/cozmo/jsQR)) |
 | IBAN validator | mod-97 check, country length rules, bank and branch codes, grouped formatting |
+| Crypto address generator | Test addresses with real checksums: EVM, TRON, Bitcoin, Solana, XRP Ledger, Stellar, Litecoin, Dogecoin. No private keys |
+| IBAN generator | Test IBANs for 60+ countries: structure, mod-97 and, for 14 countries, national check digits |
+| Test cards | Stripe's published test cards by outcome, brand and country |
+| Test people | Names, `example.com` emails, phones from ranges reserved for fiction, birthdays |
 | FX converter | One amount to many currencies, math in the amount field, pinned rate pairs |
 | Remittance comparator | Up to 4 provider quotes vs mid-market: amount received, effective rate, markup |
 | Split bills | Splitwise-style groups: equal, exact, % or share splits, who-pays-whom, balances per currency with one-click conversion, categories, filters, CSV and JSON export/import |
