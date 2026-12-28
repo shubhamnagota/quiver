@@ -104,13 +104,13 @@ Every push and pull request runs lint, strict typecheck, unit tests with coverag
 
 ## Deploying
 
-`npm run build` produces a static site in `dist/`; no server or environment variables are needed. Production runs on Cloudflare Pages at [quiver.shubhamnagota.com](https://quiver.shubhamnagota.com):
+`npm run build` produces a static site in `dist/`; no server or environment variables are needed. Production runs on Cloudflare Workers static assets at [quiver.shubhamnagota.com](https://quiver.shubhamnagota.com), configured in `wrangler.jsonc`:
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → `shubhamnagota/quiver`.
-2. Build command `npm run build`, output directory `dist`, environment variable `NODE_VERSION=22`.
-3. After the first deploy: Custom domains → add `quiver.shubhamnagota.com` (Cloudflare creates the DNS record when the zone is on Cloudflare; otherwise add the CNAME it shows).
+1. Cloudflare dashboard → Workers & Pages → Create → Import a repository → `shubhamnagota/quiver`, with the Worker named `quiver`.
+2. Build command `npm run build`, deploy command `npx wrangler deploy`.
+3. After the first deploy: Settings → Domains & Routes → add the custom domain `quiver.shubhamnagota.com`.
 
-Pushes to `main` deploy to production and every pull request gets a preview URL. Headers (CSP, nosniff, caching) come from `public/_headers`, and Pages serves `index.html` for app routes. The same build also deploys to Vercel as is (`vercel.json`).
+Pushes to `main` deploy to production. Headers (CSP, nosniff, caching) come from `public/_headers`, and `not_found_handling` in `wrangler.jsonc` serves `index.html` for app routes, so links to a tool open directly. The same build also deploys to Vercel as is (`vercel.json`).
 
 ## Architecture
 
@@ -140,7 +140,7 @@ FX tools fetch USD-based mid-market rates from [ExchangeRate-API](https://www.ex
 
 ### Security headers
 
-`csp.ts` is the single source of truth for the Content Security Policy: no third-party scripts, no inline scripts except the theme bootstrap (allowed by its SHA-256 hash), and `connect-src` limited to the two FX hosts. Builds embed it as a meta tag; `public/_headers` (Cloudflare Pages, Netlify) and `vercel.json` send it as a header with `frame-ancestors 'none'`, and a unit test keeps all three in sync.
+`csp.ts` is the single source of truth for the Content Security Policy: no third-party scripts, no inline scripts except the theme bootstrap (allowed by its SHA-256 hash), and `connect-src` limited to the two FX hosts. Builds embed it as a meta tag; `public/_headers` (Cloudflare, Netlify) and `vercel.json` send it as a header with `frame-ancestors 'none'`, and a unit test keeps all three in sync.
 
 ### Privacy model
 
