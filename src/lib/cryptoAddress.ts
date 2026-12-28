@@ -12,7 +12,7 @@ export interface AddressCheck {
   note?: string;
 }
 
-const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+export const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 
 export function base58Decode(s: string): Uint8Array | null {
   let n = 0n;
@@ -71,9 +71,9 @@ function checkTron(a: string): AddressCheck {
   return { valid: true, chain: 'tron', kind: 'TRON (Base58Check)' };
 }
 
-const BECH32 = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l';
+export const BECH32 = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l';
 
-function bech32Polymod(values: number[]): number {
+export function bech32Polymod(values: number[]): number {
   const G = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3];
   let chk = 1;
   for (const v of values) {
