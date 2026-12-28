@@ -4,6 +4,8 @@ Notable changes to Quiver, newest first. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+
 ### Added
 
 - **Test data** section: fake but well-formed data for sandboxes and tests, generated on your device.
