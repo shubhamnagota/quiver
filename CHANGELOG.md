@@ -4,6 +4,12 @@ Notable changes to Quiver, newest first. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-28
+
+### Fixed
+
+- Shared links and bookmarks to a tool now open directly instead of showing a "page not found" error on a first visit.
+
 ## [0.3.0] - 2026-12-28
 
 ### Added
